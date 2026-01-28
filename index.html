@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Penn Advising (Mock)</title>
+  <style>
+    :root{
+      --penn-blue:#0b2f5b;
+      --penn-red:#9e1b22;
+      --panel-bg:#ffffff;
+      --muted:#6b7280;
+      --rule:#d8dde6;
+      --row-gray:#e7eaf2;
+      --progress-green:#1f7a1f;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background:#111;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      padding:24px;
+    }
+
+    .phone{
+      width: 360px;
+      height: 740px;
+      background: var(--panel-bg);
+      border: 3px solid #000;
+      box-shadow: 0 16px 60px rgba(0,0,0,.45);
+      overflow:hidden;
+    }
+
+    .topbar{
+      background: var(--penn-blue);
+      color:#fff;
+      height:56px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 10px 12px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+
+    .penn-logo{
+        height:28px;
+        width:auto;
+        display:block;
+    }
+
+    .welcome{
+      font-size:13px;
+      opacity:.95;
+    }
+
+    .subbar{
+      background: var(--penn-red);
+      color:#fff;
+      height:54px;
+      display:flex;
+      align-items:center;
+      padding: 10px 12px;
+      gap:12px;
+    }
+    .back{
+      width:32px; height:32px;
+      border:1px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.10);
+      border-radius:2px;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      flex:0 0 auto;
+    }
+    .back:active{ transform: translateY(1px); }
+    .subtitle{
+      font-size:26px;
+      font-weight:500;
+      letter-spacing:.2px;
+      line-height:1;
+    }
+
+    .content{
+      padding: 10px 12px 14px;
+      background:#fff;
+    }
+
+    .field-row{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding: 6px 0 10px;
+    }
+    .field-row label{
+      font-weight:700;
+      font-size:12px;
+      color:#111827;
+      width:54px;
+    }
+    .select{
+      flex:1;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      border:1px solid var(--rule);
+      border-radius:3px;
+      padding:8px 10px;
+      font-size:13px;
+      color:#111827;
+      background:#fff;
+      box-shadow: inset 0 1px 0 rgba(0,0,0,.03);
+      cursor:pointer;
+    }
+    .chev{
+      opacity:.65;
+      font-size:14px;
+      margin-left:10px;
+    }
+
+    .cta{
+      width:100%;
+      border:1px solid #0a2a50;
+      background: var(--penn-blue);
+      color:#fff;
+      height:44px;
+      border-radius:2px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      letter-spacing:.6px;
+      cursor:pointer;
+      position:relative;
+      margin-bottom: 12px;
+    }
+    .cta .left-arrow{
+      position:absolute;
+      left:10px;
+      width:22px; height:22px;
+      display:grid;
+      place-items:center;
+      border-radius:2px;
+      background: rgba(255,255,255,.10);
+      border:1px solid rgba(255,255,255,.2);
+      font-weight:900;
+    }
+
+    .progress-block{
+      padding: 10px 0 2px;
+    }
+    .progress-head{
+      display:flex;
+      justify-content:space-between;
+      align-items:baseline;
+      gap:12px;
+      margin-bottom:6px;
+    }
+    .progress-title{
+      font-size:14px;
+      font-weight:700;
+      color:#111827;
+    }
+    .progress-pct{
+      font-size:14px;
+      font-weight:700;
+      color:#111827;
+    }
+    .bar{
+      height:16px;
+      border:1px solid #7fb17f;
+      background:#fff;
+      position:relative;
+    }
+    .fill{
+      position:absolute;
+      top:0; left:0; bottom:0;
+      background: var(--progress-green);
+      width: 83%;
+    }
+    .fill.math{ width: 98%; }
+
+    .section-label{
+      margin-top:14px;
+      font-size:13px;
+      font-weight:700;
+      color:#111827;
+      margin-bottom:6px;
+    }
+    .bar.slim{ height:18px; }
+    .bar.slim .fill{ width: 0%; background: transparent; }
+
+    .accordion-row{
+      margin-top:12px;
+      background: var(--row-gray);
+      border-top:1px solid #cfd5e3;
+      border-bottom:1px solid #cfd5e3;
+      height:36px;
+      display:flex;
+      align-items:center;
+      padding: 0 10px;
+      font-weight:700;
+      color:#163c72;
+      letter-spacing:.2px;
+      user-select:none;
+      cursor:pointer;
+    }
+    .accordion-row + .accordion-row{ margin-top:10px; }
+    .caret{
+      margin-right:8px;
+      color:#163c72;
+      font-weight:900;
+    }
+    .spacer{
+      height: 420px;
+      background:#fff;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="phone" role="img" aria-label="Mock Penn advising mobile page">
+    <header class="topbar">
+      <div class="brand">
+        <img 
+            src="penn_shield.png" 
+            class="penn-logo"
+        />
+        <div style="font-size:28px; line-height:1;">Penn</div>
+        </div>
+      <div class="welcome">Welcome,&nbsp; <span style="font-weight:700;">Olee</span></div>
+    </header>
+
+    <div class="subbar">
+      <button class="back" type="button" aria-label="Back">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="subtitle">Advising</div>
+    </div>
+
+    <main class="content">
+      <div class="field-row">
+        <label>DEGREE</label>
+        <div class="select" role="button" aria-label="Degree dropdown (mock)">
+          <span>Bachelor of Sci in Engineering</span>
+          <span class="chev">▾</span>
+        </div>
+      </div>
+
+      <button class="cta" type="button" aria-label="Degree Audit (mock button)">
+        <span class="left-arrow">›</span>
+        DEGREE AUDIT
+      </button>
+
+      <section class="progress-block" aria-label="Degree progress">
+        <div class="progress-head">
+          <div class="progress-title">Major in Artificial Intelligence, BSE</div>
+          <div class="progress-pct">83%</div>
+        </div>
+        <div class="bar" aria-hidden="true">
+          <div class="fill"></div>
+        </div>
+
+        <div class="progress-head" style="margin-top:14px;">
+          <div class="progress-title">Minor in Mathematics</div>
+          <div class="progress-pct">98%</div>
+        </div>
+        <div class="bar" aria-hidden="true">
+          <div class="fill math"></div>
+        </div>
+
+        <div class="section-label">Exceptions Applied</div>
+        <div class="bar slim" aria-hidden="true">
+          <div class="fill" style="width:0%"></div>
+        </div>
+      </section>
+
+      <div class="accordion-row" role="button" aria-label="Display/Hide Advising Notes (mock)">
+        <span class="caret">›</span>
+        DISPLAY/HIDE ADVISING NOTES
+      </div>
+
+      <div class="accordion-row" role="button" aria-label="Display/Hide Student Notes (mock)">
+        <span class="caret">›</span>
+        DISPLAY/HIDE STUDENT NOTES
+      </div>
+
+      <div class="spacer" aria-hidden="true"></div>
+    </main>
+  </div>
+</body>
+</html>
